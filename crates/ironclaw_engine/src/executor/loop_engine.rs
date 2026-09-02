@@ -188,10 +188,12 @@ impl ExecutionLoop {
     /// Add an event to the thread and broadcast it for live status updates.
     fn emit_event(&mut self, kind: EventKind) {
         let event = crate::types::event::ThreadEvent::new(self.thread.id, kind);
-        if let Some(ref tx) = self.event_tx {
+        self.thread.events.push(event);
+        if let Some(ref tx) = self.event_tx
+            && let Some(event) = self.thread.events.last()
+        {
             let _ = tx.send(event.clone());
         }
-        self.thread.events.push(event);
         self.thread.updated_at = chrono::Utc::now();
     }
 
