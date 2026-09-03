@@ -132,8 +132,12 @@ pub fn validate_credential_name(name: &str) -> bool {
 }
 
 /// Validate a URL is HTTPS.
+///
+/// Delegates to `validkit::HttpsUrl`, which additionally rejects empty
+/// hosts, embedded credentials (`user:pass@host`), and CR/LF smuggling on
+/// top of the scheme check — all poison for OAuth endpoint URLs.
 fn is_https_url(url: &str) -> bool {
-    url.starts_with("https://")
+    validkit::HttpsUrl::parse(url).is_ok()
 }
 
 /// Validate a single credential spec from a skill's frontmatter.
