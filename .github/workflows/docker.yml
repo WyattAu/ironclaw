@@ -43,6 +43,13 @@ jobs:
       contents: read
       packages: read
       actions: write
+    env:
+      # Registry credentials are repo settings, not repo files. Set the
+      # DOCKER_REGISTRY_USER variable and DOCKER_REGISTRY_TOKEN secret in
+      # repository settings to enable image publishing; when they are absent
+      # the build/push steps are skipped so the workflow stays green.
+      DOCKER_REGISTRY_USER: ${{ vars.DOCKER_REGISTRY_USER }}
+      DOCKER_REGISTRY_TOKEN: ${{ secrets.DOCKER_REGISTRY_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -121,14 +128,21 @@ jobs:
           fi
 
       - name: Log in to Docker Hub
+        id: docker-login
+        if: env.DOCKER_REGISTRY_USER != '' && env.DOCKER_REGISTRY_TOKEN != ''
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
-          username: ${{ vars.DOCKER_REGISTRY_USER }}
-          password: ${{ secrets.DOCKER_REGISTRY_TOKEN }}
+          username: ${{ env.DOCKER_REGISTRY_USER }}
+          password: ${{ env.DOCKER_REGISTRY_TOKEN }}
+
+      - name: Notice - registry credentials not configured
+        if: steps.docker-login.outcome != 'success'
+        run: |
+          echo "::notice::DOCKER_REGISTRY_USER (variable) and DOCKER_REGISTRY_TOKEN (secret) are not set for this repository; skipping image build and push. Configure them in repository settings to publish images."
 
       - name: Check if current staging commit is already built
         id: check
-        if: steps.tags.outputs.target == 'runtime-staging'
+        if: steps.tags.outputs.target == 'runtime-staging' && steps.docker-login.outcome == 'success'
         env:
           SOURCE_SHA: ${{ steps.source_sha.outputs.sha }}
         run: |
@@ -155,11 +169,11 @@ jobs:
           fi
 
       - name: Set up Docker Buildx
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: Build and push (ironclaw)
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
@@ -173,7 +187,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Build and push (ironclaw-worker)
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
@@ -188,7 +202,7 @@ jobs:
 
       - name: Create releases-manager app token
         id: app-token
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         continue-on-error: true
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
         with:
@@ -198,7 +212,7 @@ jobs:
           repositories: ironclaw-dind
 
       - name: Trigger ironclaw-dind Build & Push
-        if: steps.app-token.outcome == 'success' && steps.check.outputs.skip != 'true'
+        if: steps.app-token.outcome == 'success' && steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -219,7 +233,7 @@ jobs:
           fi
 
       - name: Summary
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.docker-login.outcome == 'success'
         env:
           TAGS: ${{ steps.tags.outputs.tags }}
           WORKER_TAGS: ${{ steps.tags.outputs.worker_tags }}
@@ -244,7 +258,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summary (skipped)
-        if: steps.check.outputs.skip == 'true'
+        if: steps.check.outputs.skip == 'true' && steps.docker-login.outcome == 'success'
         env:
           SOURCE_SHA: ${{ steps.source_sha.outputs.sha }}
         run: |
