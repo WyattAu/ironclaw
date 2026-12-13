@@ -38,6 +38,7 @@ jobs:
   coverage:
     name: Coverage (${{ matrix.name }})
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       id-token: write
       contents: read
@@ -219,6 +220,7 @@ jobs:
   coverage-gate:
     name: Coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: always()
     needs: [coverage, e2e-coverage]
     steps:

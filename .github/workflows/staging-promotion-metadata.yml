@@ -29,6 +29,7 @@ jobs:
        startsWith(github.event.pull_request.head.ref, 'staging-promote/')) ||
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: write
@@ -54,6 +55,7 @@ jobs:
   refresh-open-prs-after-main-push:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: write

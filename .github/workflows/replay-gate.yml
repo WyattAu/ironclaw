@@ -37,6 +37,9 @@ on:
       - staging
       - main
 
+permissions:
+  contents: read
+
 jobs:
   replay-snapshots:
     name: Replay snapshot gate

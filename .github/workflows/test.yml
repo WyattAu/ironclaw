@@ -25,6 +25,7 @@ jobs:
   changes:
     name: Detect code changes
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       has_code: ${{ steps.non_pr.outputs.has_code || steps.pr_check.outputs.has_code }}
     steps:
@@ -56,6 +57,7 @@ jobs:
   matrix-config:
     name: Configure matrix
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     outputs:
       test_matrix: ${{ steps.set.outputs.test_matrix }}
       windows_matrix: ${{ steps.set.outputs.windows_matrix }}
@@ -167,6 +169,7 @@ jobs:
       github.event_name != 'pull_request' ||
       github.base_ref != 'staging'
     runs-on: windows-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -221,6 +224,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -242,6 +246,7 @@ jobs:
       github.event_name != 'pull_request' ||
       github.base_ref != 'staging'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -254,6 +259,7 @@ jobs:
   version-check:
     name: Version Bump Check
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: github.event_name == 'pull_request'
     steps:
       - name: Checkout repository
@@ -271,6 +277,7 @@ jobs:
   run-tests:
     name: Run Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: always()
     needs: [changes, matrix-config, tests, heavy-integration-tests, telegram-tests, wasm-wit-compat, docker-build, windows-build, version-check, bench-compile]
     steps:

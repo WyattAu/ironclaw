@@ -15,10 +15,14 @@ on:
 env:
   IMAGE_NAME: nearaidev/ironclaw
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Rebuild Historical Image
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       actions: write
       contents: read
