@@ -1,3 +1,7 @@
+# CI-CORE C1 exception (declared 2026-12-13, ADR-0032): workspace is large
+# enough that clippy runs a deliberate crate-batching matrix; a single
+# rust-kit gate job would regress wall time. Revisit when rust-kit gains
+# a matrix input.
 name: Code Style
 on:
   pull_request:
