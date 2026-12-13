@@ -26,6 +26,7 @@ jobs:
   resolve-promotion-base:
     name: Resolve promotion base
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: read
@@ -55,6 +56,7 @@ jobs:
     name: Check for new commits
     needs: resolve-promotion-base
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     outputs:
