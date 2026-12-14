@@ -47,6 +47,7 @@ jobs:
       contents: read
       packages: read
       actions: write
+      packages: write
     env:
       # Registry credentials are repo settings, not repo files. Set the
       # DOCKER_REGISTRY_USER variable and DOCKER_REGISTRY_TOKEN secret in
