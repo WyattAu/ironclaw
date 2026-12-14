@@ -47,16 +47,16 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-14
 
       # Keep `save-if` restricted to base-branch pushes so PR runs only read
       # the cache and never write — this prevents a single big PR cache
       # from filling the 10 GB quota and evicting the primed base-branch
       # cache that every other PR depends on.
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: replay-gate
           save-if: ${{ github.event_name == 'push' }}
@@ -65,7 +65,7 @@ jobs:
       # wires nextest in the same step since insta's `--test-runner nextest`
       # needs it on the PATH.
       - name: Install cargo-insta and cargo-nextest
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
           tool: cargo-insta,cargo-nextest
 
