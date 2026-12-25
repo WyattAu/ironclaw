@@ -350,7 +350,14 @@ impl CredentialManager {
             tokio::fs::create_dir_all(parent).await?;
         }
         let updated_content = serde_json::to_string_pretty(credential)?;
-        tokio::fs::write(&self.profiles_path, updated_content).await?;
+        // Atomic replacement: a crash or concurrent reader must never see a
+        // torn credential file (same temp+rename contract as codex_auth.rs).
+        let tmp_path = self.profiles_path.with_extension("json.tmp");
+        tokio::fs::write(&tmp_path, updated_content).await?;
+        if let Err(e) = tokio::fs::rename(&tmp_path, &self.profiles_path).await {
+            let _ = tokio::fs::remove_file(&tmp_path).await;
+            return Err(e.into());
+        }
 
         #[cfg(unix)]
         {
