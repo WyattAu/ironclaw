@@ -1455,7 +1455,7 @@ impl WasmChannel {
         tokio::spawn(async move {
             let mut shutdown = std::pin::pin!(shutdown_rx);
             let mut reconnect_attempt = 0u32;
-            let (outbound_tx, mut outbound_rx) = mpsc::unbounded_channel::<String>();
+            let (outbound_tx, mut outbound_rx) = mpsc::channel::<String>(64);
 
             tracing::info!(
                 channel = %channel_name,
@@ -4099,7 +4099,7 @@ struct WebsocketPollContext {
     owner_scope_id: String,
     owner_actor_id: Arc<tokio::sync::RwLock<Option<String>>>,
     secrets_store: Option<Arc<dyn SecretsStore + Send + Sync>>,
-    outbound_tx: mpsc::UnboundedSender<String>,
+    outbound_tx: mpsc::Sender<String>,
     queue_path: String,
     processing_queue_path: String,
     callback_timeout: Duration,
@@ -4185,7 +4185,18 @@ fn spawn_websocket_poll(poll_guard: tokio::sync::OwnedMutexGuard<()>, ctx: Webso
                 ctx.workspace_store.as_ref(),
                 ctx.pairing_store.as_ref(),
             ) {
-                let _ = ctx.outbound_tx.send(payload);
+                // Lossy by design: presence updates are ephemeral state, not
+                // queued messages. If the write half stalls (dead TCP), drop
+                // the update rather than block this poll task on a full
+                // channel.
+                if let Err(mpsc::error::TrySendError::Full(_)) =
+                    ctx.outbound_tx.try_send(payload)
+                {
+                    tracing::warn!(
+                        channel = %ctx.channel_name,
+                        "outbound channel full; dropped presence update"
+                    );
+                }
             }
         }
     });
