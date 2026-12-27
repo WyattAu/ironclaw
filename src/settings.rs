@@ -686,7 +686,7 @@ pub struct WasmSettings {
 }
 
 fn default_wasm_memory_limit() -> u64 {
-    10 * 1024 * 1024 // 10 MB
+    10 * units::bytes::MIB // 10 MB
 }
 
 fn default_wasm_timeout() -> u64 {

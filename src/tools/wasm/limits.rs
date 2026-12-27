@@ -7,7 +7,7 @@ use std::time::Duration;
 use wasmtime::ResourceLimiter;
 
 /// Default memory limit: 10 MB (conservative for untrusted code).
-pub const DEFAULT_MEMORY_LIMIT: u64 = 10 * 1024 * 1024;
+pub const DEFAULT_MEMORY_LIMIT: u64 = 10 * units::bytes::MIB;
 
 /// Default fuel limit: 500 million instructions.
 ///
@@ -230,31 +230,31 @@ mod tests {
     #[test]
     fn test_limits_builder() {
         let limits = ResourceLimits::default()
-            .with_memory(5 * 1024 * 1024)
+            .with_memory(5 * units::bytes::MIB)
             .with_fuel(1_000_000)
             .with_timeout(std::time::Duration::from_secs(30));
 
-        assert_eq!(limits.memory_bytes, 5 * 1024 * 1024);
+        assert_eq!(limits.memory_bytes, 5 * units::bytes::MIB);
         assert_eq!(limits.fuel, 1_000_000);
         assert_eq!(limits.timeout, std::time::Duration::from_secs(30));
     }
 
     #[test]
     fn test_resource_limiter_allows_growth_within_limit() {
-        let mut limiter = WasmResourceLimiter::new(10 * 1024 * 1024);
+        let mut limiter = WasmResourceLimiter::new(10 * units::bytes::MIB);
 
         // Growth within limit should be allowed
-        let result = limiter.memory_growing(0, 1024 * 1024, None).unwrap();
+        let result = limiter.memory_growing(0, units::limits::MIB, None).unwrap();
         assert!(result);
-        assert_eq!(limiter.memory_used(), 1024 * 1024);
+        assert_eq!(limiter.memory_used(), units::bytes::MIB);
     }
 
     #[test]
     fn test_resource_limiter_denies_growth_beyond_limit() {
-        let mut limiter = WasmResourceLimiter::new(10 * 1024 * 1024);
+        let mut limiter = WasmResourceLimiter::new(10 * units::bytes::MIB);
 
         // Growth beyond limit should be denied
-        let result = limiter.memory_growing(0, 20 * 1024 * 1024, None).unwrap();
+        let result = limiter.memory_growing(0, 20 * units::limits::MIB, None).unwrap();
         assert!(!result);
     }
 

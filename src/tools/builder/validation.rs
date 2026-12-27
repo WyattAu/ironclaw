@@ -99,7 +99,7 @@ pub struct WasmValidator {
 impl Default for WasmValidator {
     fn default() -> Self {
         Self {
-            max_size: 10 * 1024 * 1024, // 10 MB
+            max_size: 10 * units::bytes::MIB, // 10 MB
             required_exports: vec!["run".to_string()],
             allowed_import_modules: vec![
                 "env".to_string(),
@@ -293,7 +293,7 @@ mod tests {
     #[test]
     fn test_validator_default() {
         let validator = WasmValidator::new();
-        assert_eq!(validator.max_size, 10 * 1024 * 1024);
+        assert_eq!(validator.max_size, 10 * units::bytes::MIB);
         assert!(validator.required_exports.contains(&"run".to_string()));
     }
 

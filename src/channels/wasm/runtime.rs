@@ -36,7 +36,7 @@ impl Default for WasmChannelRuntimeConfig {
         Self {
             default_limits: ResourceLimits {
                 // Channels may need more memory for message buffering
-                memory_bytes: 50 * 1024 * 1024, // 50 MB
+                memory_bytes: 50 * units::bytes::MIB, // 50 MB
                 fuel: 500_000_000,
                 timeout: Duration::from_secs(60),
             },
@@ -54,7 +54,7 @@ impl WasmChannelRuntimeConfig {
     pub fn for_testing() -> Self {
         Self {
             default_limits: ResourceLimits {
-                memory_bytes: 5 * 1024 * 1024, // 5 MB
+                memory_bytes: 5 * units::bytes::MIB, // 5 MB
                 fuel: 1_000_000,
                 timeout: Duration::from_secs(5),
             },
@@ -285,14 +285,14 @@ mod tests {
         assert!(config.cache_compiled);
         assert!(config.fuel_config.enabled);
         // Channels get more memory than tools
-        assert_eq!(config.default_limits.memory_bytes, 50 * 1024 * 1024);
+        assert_eq!(config.default_limits.memory_bytes, 50 * units::bytes::MIB);
     }
 
     #[test]
     fn test_runtime_config_for_testing() {
         let config = WasmChannelRuntimeConfig::for_testing();
         assert!(!config.cache_compiled);
-        assert_eq!(config.default_limits.memory_bytes, 5 * 1024 * 1024);
+        assert_eq!(config.default_limits.memory_bytes, 5 * units::bytes::MIB);
     }
 
     #[test]

@@ -400,7 +400,7 @@ impl AppleProvider {
             "sub": self.client_id,
             "aud": "https://appleid.apple.com",
             "iat": now,
-            "exp": now + 86400 * 180, // 6 months
+            "exp": now + units::time::SECS_PER_DAY * 180, // 6 months
         });
 
         let mut header = Header::new(Algorithm::ES256);

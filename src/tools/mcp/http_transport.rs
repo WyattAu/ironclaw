@@ -215,7 +215,7 @@ impl HttpMcpTransport {
     ) -> Result<McpResponse, ToolError> {
         use futures::StreamExt;
 
-        const MAX_SSE_BUFFER: usize = 10 * 1024 * 1024; // 10 MB
+        const MAX_SSE_BUFFER: usize = 10 * units::limits::MIB; // 10 MB
 
         let mut stream = response.bytes_stream();
         let mut buffer = String::new();

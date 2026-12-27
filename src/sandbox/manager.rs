@@ -300,7 +300,7 @@ impl SandboxManager {
         let runner = ContainerRunner::new(docker, self.config.image.clone(), proxy_port);
 
         let limits = ResourceLimits {
-            memory_bytes: self.config.memory_limit_mb * 1024 * 1024,
+            memory_bytes: self.config.memory_limit_mb * units::bytes::MIB,
             cpu_shares: self.config.cpu_shares,
             timeout: self.config.timeout,
             max_output_bytes: 64 * 1024,

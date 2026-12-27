@@ -241,7 +241,7 @@ mod tests {
     fn test_large_plaintext() {
         let crypto = test_crypto();
         // 1 MB of data
-        let plaintext = vec![0x42u8; 1024 * 1024];
+        let plaintext = vec![0x42u8; units::limits::MIB];
 
         let (encrypted, salt) = crypto.encrypt(&plaintext).unwrap();
         let decrypted = crypto.decrypt(&encrypted, &salt).unwrap();

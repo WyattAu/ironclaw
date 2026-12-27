@@ -1462,7 +1462,7 @@ mod admin_tool_policy {
             .unwrap();
         let resp = app.clone().oneshot(req).await.unwrap();
         assert_eq!(resp.status(), StatusCode::OK);
-        let body = axum::body::to_bytes(resp.into_body(), 1024 * 1024)
+        let body = axum::body::to_bytes(resp.into_body(), units::limits::MIB)
             .await
             .unwrap();
         let policy: crate::tools::permissions::AdminToolPolicy =
@@ -1492,7 +1492,7 @@ mod admin_tool_policy {
             .unwrap();
         let resp = app.clone().oneshot(req).await.unwrap();
         assert_eq!(resp.status(), StatusCode::OK);
-        let body = axum::body::to_bytes(resp.into_body(), 1024 * 1024)
+        let body = axum::body::to_bytes(resp.into_body(), units::limits::MIB)
             .await
             .unwrap();
         let policy: crate::tools::permissions::AdminToolPolicy =

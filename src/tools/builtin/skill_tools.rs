@@ -22,9 +22,9 @@ use ironclaw_skills::catalog::{
 use ironclaw_skills::registry::SkillRegistry;
 
 const MAX_CHAIN_DEPS: usize = 10;
-const MAX_DOWNLOAD_BYTES: usize = 10 * 1024 * 1024;
-const MAX_ZIP_ENTRY_BYTES: u64 = 2 * 1024 * 1024;
-const MAX_TOTAL_UNZIPPED_BYTES: u64 = 20 * 1024 * 1024;
+const MAX_DOWNLOAD_BYTES: usize = 10 * units::limits::MIB;
+const MAX_ZIP_ENTRY_BYTES: u64 = 2 * units::bytes::MIB;
+const MAX_TOTAL_UNZIPPED_BYTES: u64 = 20 * units::bytes::MIB;
 
 /// Hard cap on the chain-installer BFS queue to prevent unbounded growth
 /// from nested `requires.skills` fan-out. Even though we stop enqueueing
@@ -2427,7 +2427,7 @@ mod tests {
             writer
                 .start_file(format!("bundle-main/skill-a/blob-{idx}.bin"), options)
                 .unwrap();
-            writer.write_all(&vec![b'x'; 2 * 1024 * 1024]).unwrap();
+            writer.write_all(&vec![b'x'; 2 * units::limits::MIB]).unwrap();
         }
         let zip = writer.finish().unwrap().into_inner();
 

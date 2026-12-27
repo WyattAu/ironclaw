@@ -494,7 +494,7 @@ impl RegistryInstaller {
                     "artifacts.wasm32-wasip2.capabilities_url",
                     caps_url,
                 )?;
-                const MAX_CAPS_SIZE: usize = 1024 * 1024; // 1 MB
+                const MAX_CAPS_SIZE: usize = units::limits::MIB; // 1 MB
                 match download_artifact(caps_url).await {
                     Ok(caps_bytes) if caps_bytes.len() <= MAX_CAPS_SIZE => {
                         fs::write(&target_caps, &caps_bytes)
@@ -711,7 +711,7 @@ fn extract_tar_gz(
     archive.set_unpack_xattrs(false);
 
     // 100 MB cap on decompressed entry size to prevent decompression bombs
-    const MAX_ENTRY_SIZE: u64 = 100 * 1024 * 1024;
+    const MAX_ENTRY_SIZE: u64 = 100 * units::bytes::MIB;
 
     let archive_names = crate::extensions::naming::ArchiveFilenames::new(name);
     let mut found_wasm = false;

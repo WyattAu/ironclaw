@@ -666,7 +666,7 @@ fn format_relative(dt: DateTime<Utc>) -> String {
         } else {
             format!("{}m ago", mins)
         }
-    } else if secs.abs() < 86400 {
+    } else if secs.abs() < units::time::SECS_PER_DAY as i64 {
         let hours = secs.abs() / 3600;
         if secs >= 0 {
             format!("in {}h", hours)
@@ -674,7 +674,7 @@ fn format_relative(dt: DateTime<Utc>) -> String {
             format!("{}h ago", hours)
         }
     } else {
-        let days = secs.abs() / 86400;
+        let days = secs.abs() / units::time::SECS_PER_DAY as i64;
         if secs >= 0 {
             format!("in {}d", days)
         } else {

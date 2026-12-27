@@ -68,7 +68,7 @@ impl HttpChannelState {
 
 /// Maximum JSON body size for webhook requests (15 MB, to support base64 image attachments
 /// with ~33% overhead from base64 encoding).
-const MAX_BODY_BYTES: usize = 15 * 1024 * 1024;
+const MAX_BODY_BYTES: usize = 15 * units::limits::MIB;
 
 /// Maximum number of pending wait-for-response requests.
 const MAX_PENDING_RESPONSES: usize = 100;

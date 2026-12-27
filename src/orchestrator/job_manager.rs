@@ -525,7 +525,7 @@ impl ContainerJobManager {
 
         let host_config = HostConfig {
             binds: if binds.is_empty() { None } else { Some(binds) },
-            memory: Some((memory_mb * 1024 * 1024) as i64),
+            memory: Some((memory_mb * units::bytes::MIB) as i64),
             cpu_shares: Some(self.config.cpu_shares as i64),
             network_mode: Some("bridge".to_string()),
             extra_hosts: Some(vec!["host.docker.internal:host-gateway".to_string()]),

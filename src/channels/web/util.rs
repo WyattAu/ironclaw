@@ -352,7 +352,7 @@ pub(crate) fn inline_attachments_to_incoming(
 }
 
 const MAX_HISTORY_IMAGE_DATA_URL_BYTES_PER_IMAGE: usize = 512 * 1024;
-const MAX_HISTORY_IMAGE_DATA_URL_BYTES_PER_RESPONSE: usize = 1024 * 1024;
+const MAX_HISTORY_IMAGE_DATA_URL_BYTES_PER_RESPONSE: usize = units::limits::MIB;
 const MAX_TOOL_RESULT_DISPLAY_BYTES: usize = 1000;
 
 /// Build an incoming message with the metadata invariants expected by the web

@@ -13,7 +13,7 @@ mod extractors;
 use crate::channels::{AttachmentKind, IncomingMessage};
 
 /// Maximum document size to extract (10 MB).
-const MAX_DOCUMENT_SIZE: u64 = 10 * 1024 * 1024;
+const MAX_DOCUMENT_SIZE: u64 = 10 * units::bytes::MIB;
 
 /// Maximum extracted text length to keep (100K chars ≈ ~25K tokens).
 const MAX_EXTRACTED_TEXT_LEN: usize = 100_000;

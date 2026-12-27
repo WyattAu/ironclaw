@@ -11,8 +11,8 @@ pub(crate) struct GeneratedImageSentinel {
 }
 
 pub(crate) fn recorded_image_sentinel_cap_label() -> String {
-    if MAX_RECORDED_IMAGE_SENTINEL_BYTES.is_multiple_of(1024 * 1024) {
-        return format!("{} MiB", MAX_RECORDED_IMAGE_SENTINEL_BYTES / (1024 * 1024));
+    if MAX_RECORDED_IMAGE_SENTINEL_BYTES.is_multiple_of(units::limits::MIB) {
+        return format!("{} MiB", MAX_RECORDED_IMAGE_SENTINEL_BYTES / (units::limits::MIB));
     }
     if MAX_RECORDED_IMAGE_SENTINEL_BYTES.is_multiple_of(1024) {
         return format!("{} KiB", MAX_RECORDED_IMAGE_SENTINEL_BYTES / 1024);

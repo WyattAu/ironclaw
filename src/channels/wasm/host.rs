@@ -44,7 +44,7 @@ pub struct Attachment {
 }
 
 /// Maximum total attachment size per message (20 MB).
-const MAX_ATTACHMENT_TOTAL_SIZE: u64 = 20 * 1024 * 1024;
+const MAX_ATTACHMENT_TOTAL_SIZE: u64 = 20 * units::bytes::MIB;
 
 /// Maximum number of attachments per message.
 const MAX_ATTACHMENTS_PER_MESSAGE: usize = 10;
@@ -374,8 +374,8 @@ impl ChannelHostState {
         attachment_id: &str,
         data: Vec<u8>,
     ) -> Result<(), WasmChannelError> {
-        const MAX_PER_ATTACHMENT: u64 = 20 * 1024 * 1024; // 20 MB
-        const MAX_TOTAL: u64 = 50 * 1024 * 1024; // 50 MB
+        const MAX_PER_ATTACHMENT: u64 = 20 * units::bytes::MIB; // 20 MB
+        const MAX_TOTAL: u64 = 50 * units::bytes::MIB; // 50 MB
 
         let size = data.len() as u64;
         if size > MAX_PER_ATTACHMENT {

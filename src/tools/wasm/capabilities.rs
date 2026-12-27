@@ -125,8 +125,8 @@ impl Default for HttpCapability {
             allowlist: Vec::new(),
             credentials: HashMap::new(),
             rate_limit: RateLimitConfig::default(),
-            max_request_bytes: 1024 * 1024,       // 1 MB
-            max_response_bytes: 10 * 1024 * 1024, // 10 MB
+            max_request_bytes: units::limits::MIB,       // 1 MB
+            max_response_bytes: 10 * units::limits::MIB, // 10 MB
             timeout: Duration::from_secs(30),
         }
     }

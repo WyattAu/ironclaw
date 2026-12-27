@@ -468,12 +468,12 @@ mod tests {
         // Backdate the stale session's last_active_at AFTER thread creation
         {
             let mut sess = s2.lock().await;
-            sess.last_active_at = chrono::Utc::now() - chrono::TimeDelta::seconds(86400 * 10); // 10 days ago
+            sess.last_active_at = chrono::Utc::now() - chrono::TimeDelta::seconds(units::time::SECS_PER_DAY as i64 * 10); // 10 days ago
         }
 
         // Prune with 7-day timeout
         let pruned = manager
-            .prune_stale_sessions(std::time::Duration::from_secs(86400 * 7))
+            .prune_stale_sessions(std::time::Duration::from_secs(units::time::SECS_PER_DAY * 7))
             .await;
         assert_eq!(pruned, 1);
 
@@ -490,7 +490,7 @@ mod tests {
 
         // Nothing should be pruned when timeout is long
         let pruned = manager
-            .prune_stale_sessions(std::time::Duration::from_secs(86400 * 365))
+            .prune_stale_sessions(std::time::Duration::from_secs(units::time::SECS_PER_DAY * 365))
             .await;
         assert_eq!(pruned, 0);
     }
@@ -766,7 +766,7 @@ mod tests {
         // Backdate the session
         {
             let mut sess = stale_session.lock().await;
-            sess.last_active_at = chrono::Utc::now() - chrono::TimeDelta::seconds(86400 * 30);
+            sess.last_active_at = chrono::Utc::now() - chrono::TimeDelta::seconds(units::time::SECS_PER_DAY as i64 * 30);
         }
 
         // Verify thread_map and undo_managers have entries
@@ -780,7 +780,7 @@ mod tests {
         }
 
         let pruned = manager
-            .prune_stale_sessions(std::time::Duration::from_secs(86400 * 7))
+            .prune_stale_sessions(std::time::Duration::from_secs(units::time::SECS_PER_DAY * 7))
             .await;
         assert_eq!(pruned, 1);
 

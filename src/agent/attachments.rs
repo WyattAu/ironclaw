@@ -182,7 +182,7 @@ fn format_attachment_body(local_path: Option<&str>, content: String) -> String {
 fn format_size(bytes: u64) -> String {
     if bytes < 1024 {
         format!("{bytes}B")
-    } else if bytes < 1024 * 1024 {
+    } else if bytes < units::bytes::MIB {
         format!("{}KB", bytes / 1024)
     } else {
         format!("{:.1}MB", bytes as f64 / (1024.0 * 1024.0))

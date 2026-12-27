@@ -1263,7 +1263,7 @@ mod tests {
             .expect("response");
 
         assert_eq!(resp.status(), StatusCode::OK);
-        let body = axum::body::to_bytes(resp.into_body(), 1024 * 1024)
+        let body = axum::body::to_bytes(resp.into_body(), units::limits::MIB)
             .await
             .expect("body");
         let body_str = String::from_utf8_lossy(&body);

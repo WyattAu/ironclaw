@@ -139,7 +139,7 @@ pub struct ResourceLimits {
 impl Default for ResourceLimits {
     fn default() -> Self {
         Self {
-            memory_bytes: 2 * 1024 * 1024 * 1024, // 2 GB
+            memory_bytes: 2 * units::bytes::GIB, // 2 GB
             cpu_shares: 1024,
             timeout: Duration::from_secs(120),
             max_output_bytes: 64 * 1024, // 64 KB

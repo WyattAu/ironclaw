@@ -51,7 +51,7 @@ fn is_workspace_path(path: &str) -> bool {
 }
 
 /// Maximum file size for reading (10MB).
-const MAX_READ_SIZE: u64 = 10 * 1024 * 1024;
+const MAX_READ_SIZE: u64 = 10 * units::bytes::MIB;
 
 /// Default line limit when no offset/limit is specified.
 const DEFAULT_LINE_LIMIT: usize = 2000;
@@ -70,10 +70,10 @@ const BLOCKED_DEVICE_PATHS: &[&str] = &[
 ];
 
 /// Maximum file size for apply_patch operations (10MB).
-const MAX_PATCH_SIZE: u64 = 10 * 1024 * 1024;
+const MAX_PATCH_SIZE: u64 = 10 * units::bytes::MIB;
 
 /// Maximum file size for writing (5MB).
-const MAX_WRITE_SIZE: usize = 5 * 1024 * 1024;
+const MAX_WRITE_SIZE: usize = 5 * units::limits::MIB;
 
 /// Maximum directory listing entries.
 const MAX_DIR_ENTRIES: usize = 500;

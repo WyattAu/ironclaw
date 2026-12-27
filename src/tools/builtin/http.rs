@@ -25,13 +25,13 @@ use crate::tools::builtin::convert_html_to_markdown;
 /// 5 MB is large enough for typical JSON API responses and moderate HTML pages,
 /// but small enough to prevent OOM from malicious or runaway servers.  The WASM
 /// HTTP wrapper uses the same limit for consistency.
-const MAX_RESPONSE_SIZE: usize = 5 * 1024 * 1024;
+const MAX_RESPONSE_SIZE: usize = 5 * units::limits::MIB;
 
 /// Maximum response body size when saving to disk via `save_to` (50 MB).
 ///
 /// Larger limit for file downloads since the body is written to disk, not held
 /// in memory for LLM context. Matches the WASM attachment size cap.
-const MAX_SAVE_TO_SIZE: usize = 50 * 1024 * 1024;
+const MAX_SAVE_TO_SIZE: usize = 50 * units::limits::MIB;
 
 /// Default request timeout when the caller does not provide one.
 const DEFAULT_TIMEOUT_SECS: u64 = 30;
@@ -1229,7 +1229,7 @@ mod tests {
     #[test]
     fn test_max_response_size_is_reasonable() {
         // MAX_RESPONSE_SIZE should be 5 MB to prevent OOM while allowing typical API responses.
-        assert_eq!(MAX_RESPONSE_SIZE, 5 * 1024 * 1024);
+        assert_eq!(MAX_RESPONSE_SIZE, 5 * units::limits::MIB);
     }
 
     #[test]

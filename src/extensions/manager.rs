@@ -3370,7 +3370,7 @@ impl ExtensionManager {
         }
 
         // 50 MB cap to prevent disk-fill DoS
-        const MAX_DOWNLOAD_SIZE: usize = 50 * 1024 * 1024;
+        const MAX_DOWNLOAD_SIZE: usize = 50 * units::limits::MIB;
 
         let client = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(60))
@@ -3448,7 +3448,7 @@ impl ExtensionManager {
 
             // Download capabilities separately if URL provided
             if let Some(caps_url) = capabilities_url {
-                const MAX_CAPS_SIZE: usize = 1024 * 1024; // 1 MB
+                const MAX_CAPS_SIZE: usize = units::limits::MIB; // 1 MB
                 match client.get(caps_url).send().await {
                     Ok(resp) if resp.status().is_success() => match resp.bytes().await {
                         Ok(caps_bytes) if caps_bytes.len() <= MAX_CAPS_SIZE => {
@@ -3514,7 +3514,7 @@ impl ExtensionManager {
         archive.set_unpack_xattrs(false);
 
         // 100 MB cap on decompressed entry size to prevent decompression bombs
-        const MAX_ENTRY_SIZE: u64 = 100 * 1024 * 1024;
+        const MAX_ENTRY_SIZE: u64 = 100 * units::bytes::MIB;
 
         let archive_names = crate::extensions::naming::ArchiveFilenames::new(name);
         let mut found_wasm = false;

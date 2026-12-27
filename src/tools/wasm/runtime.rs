@@ -104,7 +104,7 @@ impl WasmRuntimeConfig {
     pub fn for_testing() -> Self {
         Self {
             default_limits: ResourceLimits::default()
-                .with_memory(1024 * 1024) // 1 MB
+                .with_memory(units::bytes::MIB) // 1 MB
                 .with_fuel(100_000)
                 .with_timeout(Duration::from_secs(5)),
             fuel_config: FuelConfig::with_limit(100_000),
@@ -368,7 +368,7 @@ mod tests {
     fn test_runtime_config_for_testing() {
         let config = WasmRuntimeConfig::for_testing();
         assert!(!config.cache_compiled);
-        assert_eq!(config.default_limits.memory_bytes, 1024 * 1024);
+        assert_eq!(config.default_limits.memory_bytes, units::bytes::MIB);
     }
 
     #[test]
@@ -392,10 +392,10 @@ mod tests {
     #[test]
     fn test_prepared_module_limits() {
         let limits = ResourceLimits::default()
-            .with_memory(5 * 1024 * 1024)
+            .with_memory(5 * units::bytes::MIB)
             .with_fuel(500_000);
 
-        assert_eq!(limits.memory_bytes, 5 * 1024 * 1024);
+        assert_eq!(limits.memory_bytes, 5 * units::bytes::MIB);
         assert_eq!(limits.fuel, 500_000);
     }
 

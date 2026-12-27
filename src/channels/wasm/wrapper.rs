@@ -451,7 +451,7 @@ impl near::agent::channel_host::Host for ChannelStoreData {
             .http
             .as_ref()
             .map(|h| h.max_response_bytes)
-            .unwrap_or(10 * 1024 * 1024);
+            .unwrap_or(10 * units::limits::MIB);
 
         // Resolve hostname and reject private/internal IPs to prevent DNS rebinding.
         // Test/dev URL rewrites intentionally point at local fake servers.
@@ -4991,7 +4991,7 @@ async fn resolve_channel_host_credentials(
 // ============================================================================
 
 /// Maximum total attachment size (50 MB).
-const MAX_TOTAL_ATTACHMENT_BYTES: u64 = 50 * 1024 * 1024;
+const MAX_TOTAL_ATTACHMENT_BYTES: u64 = 50 * units::bytes::MIB;
 
 /// Detect MIME type from file extension using the `mime_guess` crate.
 fn mime_from_extension(path: &str) -> String {
@@ -5034,7 +5034,7 @@ fn read_attachments(paths: &[String]) -> Result<Vec<wit_channel::Attachment>, St
         if total_bytes > MAX_TOTAL_ATTACHMENT_BYTES {
             return Err(format!(
                 "Total attachment size exceeds {} MB limit",
-                MAX_TOTAL_ATTACHMENT_BYTES / (1024 * 1024)
+                MAX_TOTAL_ATTACHMENT_BYTES / (units::bytes::MIB)
             ));
         }
 
@@ -7163,7 +7163,7 @@ mod tests {
         creds.insert("OTHER_SECRET".to_string(), "s3cret".to_string());
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             creds,
@@ -7197,7 +7197,7 @@ mod tests {
         use super::ChannelStoreData;
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             std::collections::HashMap::new(),
@@ -7230,7 +7230,7 @@ mod tests {
         }];
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             creds,
@@ -7263,7 +7263,7 @@ mod tests {
         creds.insert("EMPTY_TOKEN".to_string(), String::new());
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             creds,
@@ -7297,7 +7297,7 @@ mod tests {
         }];
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             HashMap::new(),
@@ -7346,7 +7346,7 @@ mod tests {
         }];
 
         let store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             ChannelCapabilities::default(),
             HashMap::new(),
@@ -7370,7 +7370,7 @@ mod tests {
                 ..Default::default()
             });
         let mut store = super::ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             capabilities,
             std::collections::HashMap::new(),
@@ -7411,7 +7411,7 @@ mod tests {
                 ..Default::default()
             });
         let mut store = super::ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             capabilities,
             std::collections::HashMap::new(),
@@ -8024,7 +8024,7 @@ mod tests {
         );
 
         let mut store = ChannelStoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             "test",
             capabilities,
             credentials,

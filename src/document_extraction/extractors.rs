@@ -3,9 +3,9 @@
 use std::io::Read;
 
 /// Maximum decompressed size for a single ZIP entry (50 MB).
-const MAX_DECOMPRESSED_ENTRY: u64 = 50 * 1024 * 1024;
+const MAX_DECOMPRESSED_ENTRY: u64 = 50 * units::bytes::MIB;
 /// Maximum total decompressed size across all ZIP entries (100 MB).
-const MAX_DECOMPRESSED_TOTAL: u64 = 100 * 1024 * 1024;
+const MAX_DECOMPRESSED_TOTAL: u64 = 100 * units::bytes::MIB;
 
 /// Typed errors for ZIP decompression safety checks.
 #[derive(Debug, thiserror::Error)]
@@ -862,7 +862,7 @@ mod tests {
     #[test]
     fn extract_docx_rejects_oversized_entry() {
         use std::io::{Cursor, Write};
-        let big_content = "x".repeat(60 * 1024 * 1024);
+        let big_content = "x".repeat(60 * units::limits::MIB);
         let buf = Vec::new();
         let cursor = Cursor::new(buf);
         let mut writer = zip::ZipWriter::new(cursor);
@@ -884,7 +884,7 @@ mod tests {
     #[test]
     fn extract_pptx_rejects_oversized_slide() {
         use std::io::{Cursor, Write};
-        let big_slide = "<a:t>".to_string() + &"x".repeat(60 * 1024 * 1024) + "</a:t>";
+        let big_slide = "<a:t>".to_string() + &"x".repeat(60 * units::limits::MIB) + "</a:t>";
         let buf = Vec::new();
         let cursor = Cursor::new(buf);
         let mut writer = zip::ZipWriter::new(cursor);

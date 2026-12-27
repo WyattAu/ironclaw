@@ -3964,6 +3964,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "tracing-test",
+ "units-kit",
  "url",
  "urlencoding",
  "uuid",
@@ -8591,6 +8592,12 @@ dependencies = [
  "phf_codegen 0.11.3",
  "rand 0.8.5",
 ]
+
+[[package]]
+name = "units-kit"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd09977bf8681f7d31791eb30f836dcbaf962f976dcedbe735f6d298dfe728d"
 
 [[package]]
 name = "universal-hash"

@@ -399,7 +399,7 @@ impl near::agent::host::Host for StoreData {
             .http
             .as_ref()
             .map(|h| h.max_response_bytes)
-            .unwrap_or(10 * 1024 * 1024);
+            .unwrap_or(10 * units::limits::MIB);
 
         // Make HTTP request using a dedicated single-threaded runtime.
         // We're inside spawn_blocking, so we can't rely on the main runtime's
@@ -2441,7 +2441,7 @@ mod tests {
         }];
 
         let store_data = StoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             Capabilities::default(),
             HashMap::new(),
             host_credentials,
@@ -2485,7 +2485,7 @@ mod tests {
         }];
 
         let store_data = StoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             Capabilities::default(),
             HashMap::new(),
             host_credentials,
@@ -2546,7 +2546,7 @@ mod tests {
         ];
 
         let store_data = StoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             Capabilities::default(),
             HashMap::new(),
             host_credentials,
@@ -2623,7 +2623,7 @@ mod tests {
             // yield the same WRITE winner under specificity sort
             vec![scoped(), global()],
         ] {
-            let store = StoreData::new(1024 * 1024, Capabilities::default(), HashMap::new(), creds);
+            let store = StoreData::new(units::bytes::MIB, Capabilities::default(), HashMap::new(), creds);
             let mut headers = HashMap::new();
             let mut url = "https://api.example.com/api/v1/write/foo".to_string();
             store.inject_host_credentials("api.example.com", &mut headers, &mut url);
@@ -2654,7 +2654,7 @@ mod tests {
         }];
 
         let store_data = StoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             Capabilities::default(),
             HashMap::new(),
             host_credentials,
@@ -2682,7 +2682,7 @@ mod tests {
         }];
 
         let store_data = StoreData::new(
-            1024 * 1024,
+            units::bytes::MIB,
             Capabilities::default(),
             HashMap::new(),
             host_credentials,
@@ -3720,8 +3720,8 @@ mod tests {
                 allowlist: vec![],
                 credentials: creds,
                 rate_limit: crate::tools::wasm::capabilities::RateLimitConfig::default(),
-                max_request_bytes: 1024 * 1024,
-                max_response_bytes: 10 * 1024 * 1024,
+                max_request_bytes: units::limits::MIB,
+                max_response_bytes: 10 * units::limits::MIB,
                 timeout: std::time::Duration::from_secs(30),
             }),
             ..Default::default()
@@ -3837,8 +3837,8 @@ mod tests {
                 allowlist: vec![],
                 credentials: creds,
                 rate_limit: crate::tools::wasm::capabilities::RateLimitConfig::default(),
-                max_request_bytes: 1024 * 1024,
-                max_response_bytes: 10 * 1024 * 1024,
+                max_request_bytes: units::limits::MIB,
+                max_response_bytes: 10 * units::limits::MIB,
                 timeout: std::time::Duration::from_secs(30),
             }),
             ..Default::default()

@@ -24,7 +24,7 @@ const DEFAULT_MAX_SNAPSHOTS: usize = 50;
 
 /// Maximum file size (in bytes) that will be snapshotted in memory.
 /// Files larger than this are skipped to prevent memory exhaustion.
-const MAX_SNAPSHOT_FILE_SIZE: u64 = 10 * 1024 * 1024; // 10 MB
+const MAX_SNAPSHOT_FILE_SIZE: u64 = 10 * units::bytes::MIB; // 10 MB
 
 /// A snapshot of a file's content before modification.
 #[derive(Debug, Clone)]

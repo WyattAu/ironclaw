@@ -25,9 +25,9 @@ use crate::error::ChannelError;
 const GROUP_TARGET_PREFIX: &str = "group:";
 const SIGNAL_HEALTH_ENDPOINT: &str = "/api/v1/check";
 
-const MAX_SSE_BUFFER_SIZE: usize = 1024 * 1024;
+const MAX_SSE_BUFFER_SIZE: usize = units::limits::MIB;
 const MAX_SSE_EVENT_SIZE: usize = 256 * 1024;
-const MAX_HTTP_RESPONSE_SIZE: usize = 10 * 1024 * 1024;
+const MAX_HTTP_RESPONSE_SIZE: usize = 10 * units::limits::MIB;
 const MAX_REPLY_TARGETS: usize = 10000;
 const MAX_ERROR_LOG_BODY: usize = 1024;
 
